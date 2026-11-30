@@ -1,0 +1,14 @@
+[project]
+name = "ship-segmentation-sam3"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.24.1",
+    "Pillow>=10,<13",
+    "filelock>=3.18,<4",
+]
+
+[tool.uv]
+package = false
