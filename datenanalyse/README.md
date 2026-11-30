@@ -1,32 +1,68 @@
 # Datenanalyse: Schiffsdatensatz
 
-Aus diesem Ordner aufrufen. Das Projekt liest die Rohbilder und
-Klassenlabels aus `../Ship_Classification_EfficientNet/data/raw/` und die
-SAM-3-Masken aus `../segmentation/`. Die Originalbilder und Masken werden
-für die Auswertung nicht kopiert oder verändert.
+Dieses Teilprojekt untersucht die Klassenverteilung des Kaggle-Datensatzes,
+die SAM-3-Masken und mögliche Bildduplikate zwischen Train, Validierung und
+Test. Es vergleicht außerdem zwei EfficientNet-B2-Modelle, die auf
+Originalbildern bzw. Bildern mit maskiertem Hintergrund trainiert werden.
+
+## Voraussetzungen
+
+- [uv](https://docs.astral.sh/uv/) für die Python-3.12-Umgebung.
+- [Kaggle-Rohdaten](../Ship_Classification_EfficientNet/data/DATEN_DOWNLOAD.md)
+  unter `../Ship_Classification_EfficientNet/data/raw/`. Die
+  Klassenverteilung liest `train/train.csv`; die Maskenanalyse liest die
+  Originalbilder unter `train/images/`.
+- Für Maskenanalyse und Modellvergleich: `analysis/results.csv` und
+  `masks/` aus dem [SAM-3-Standardlauf](../segmentation/README.md) unter
+  `../segmentation/`. Diese Ausgaben werden lokal erzeugt und sind nicht
+  in Git enthalten.
+- Für das Training der beiden Modellvarianten: eine für PyTorch verfügbare
+  CUDA-GPU und Zugriff auf die vortrainierten ImageNet-Gewichte.
+
+## Auswertung ausführen
+
+Befehle aus `datenanalyse/` ausführen. Klassenverteilung, Split-Erstellung
+und Duplikatsuche benötigen keine SAM-3-Masken:
 
 ```bash
 uv sync --locked
 uv run --locked python -m scripts.plot_class_distribution
 uv run --locked python -m scripts.prepare_splits
-uv run --locked python -m scripts.analyze_masks
 uv run --locked python -m scripts.analyze_duplicates
+```
+
+Sobald der SAM-3-Standardlauf abgeschlossen ist:
+
+```bash
+uv run --locked python -m scripts.analyze_masks
 uv run --locked python -m scripts.compare_classifiers
+```
+
+Die Sensitivitätsanalyse benötigt die Duplikatliste und gespeicherte
+Testvorhersagen beider Varianten. Sie trainiert keine Modelle neu:
+
+```bash
 uv run --locked python -m scripts.compare_without_duplicate_candidates
 ```
 
-## Auswertungen
+Für einen separaten Modelllauf lässt sich mit `compare_classifiers --output`
+ein anderer Zielordner angeben. Über `--comparison` kann die
+Sensitivitätsanalyse denselben Ordner verwenden.
 
-| Ordner | Inhalt |
+## Ausgabedateien
+
+| Ordner unter `auswertung/` | Inhalt |
 |---|---|
-| [`klassenverteilung/`](auswertung/klassenverteilung/) | Balkendiagramm und CSV für alle 6.252 Bilder mit Klassenlabel; die 2.680 Wettbewerbsbilder ohne Label sind ausgeschlossen. |
-| [`maskenanalyse/`](auswertung/maskenanalyse/) | Pro Bild: Zahl der Instanzmasken und maskierter Flächenanteil. Pro Klasse: keine/eine/mehrere Masken, Median und Quartile des Flächenanteils. |
-| [`splits/`](auswertung/splits/) | Gemeinsame Train-/Validierungs-/Test-CSV mit Herkunft und SHA‑256-Prüfsummen. Die Originalmanifeste fehlten im Klon; die Splits wurden mit der Projektlogik (stratifiziert, 70/15/15, Seed 42) rekonstruiert. |
-| [`duplikate/`](auswertung/duplikate/) | Splitübergreifende Bildpaare als CSV, Beispielbilder und Zusammenfassung. |
-| `modellvergleich/` | Wird bei erneutem Start des Modellvergleichs erzeugt: Training je Variante, Testvorhersagen, Metriken und Sensitivitätsanalyse. |
+| [`klassenverteilung/`](auswertung/klassenverteilung/) | [`klassenverteilung.csv`](auswertung/klassenverteilung/klassenverteilung.csv) und Balkendiagramm für 6.252 Bilder mit Klassenlabel. |
+| [`maskenanalyse/`](auswertung/maskenanalyse/) | `masken_pro_bild.csv` mit Maskenzahl und Flächenanteil; `masken_pro_klasse.csv` und Diagramm mit Verteilungen je Klasse und für `unlabeled`. |
+| [`splits/`](auswertung/splits/) | Gemeinsame `train.csv`, `val.csv` und `test.csv`; [`herkunft.json`](auswertung/splits/herkunft.json) dokumentiert Herkunft und SHA-256-Prüfsummen. |
+| [`duplikate/`](auswertung/duplikate/) | `aehnliche_paare.csv` mit splitübergreifenden Bildpaaren, `beispielpaare.jpg` und [`zusammenfassung.json`](auswertung/duplikate/zusammenfassung.json). |
+| `modellvergleich/` | Lokale Checkpoints, Metriken und `test_predictions.csv` je Variante (`original/`, `maskiert/`); gemeinsame `vergleich.csv`, `vergleich_pro_klasse.csv` und nach der Sensitivitätsanalyse `sensitivitaet_duplikate.csv`. |
 
 ## Ergebnisse
 
+- **Klassenverteilung:** Cargo ist mit 2.120 Bildern (33,91 %) die größte
+  Klasse, Cruise mit 832 Bildern (13,31 %) die kleinste.
 - **Masken:** 2.886 von 8.932 Bildern haben mehrere Masken; 23 haben
   keine. Bei Cruise sind 804 von 832 Bildern mehrfach maskiert. Bei
   Carrier ist der mediane maskierte Flächenanteil unter den Bildern mit
@@ -34,7 +70,7 @@ uv run --locked python -m scripts.compare_without_duplicate_candidates
 - **Duplikate:** `620078.jpg` (Train) und `622583.jpg` (Test) sind
   dateiidentisch. Weitere 96 Paare sind pHash-Kandidaten. Insgesamt
   wurden 42 unterschiedliche Testbilder markiert.
-- **Modellvergleich:** Auf den 938 Testbildern erreicht **Original**
+- **Dokumentierter Modellvergleich:** Auf den 938 Testbildern erreicht **Original**
   94,56 % Accuracy und 94,99 % Macro-F1; **Maskiert** erreicht
   93,28 % Accuracy und 94,25 % Macro-F1. Die stärkste Recall-Abnahme
   betrifft Cargo (−4,09 Prozentpunkte). Carrier (+1,45) und Cruise
@@ -42,14 +78,30 @@ uv run --locked python -m scripts.compare_without_duplicate_candidates
   Testbilder bleibt die Originalvariante vorne (94,31 % gegenüber
   93,08 % Accuracy).
 
+## Methodik
+
+### Datensatz und Splits
+
+Klassenverteilung, Duplikatsuche und Modellvergleich betrachten die
+6.252 gelabelten Bilder. Die 2.680 Wettbewerbsbilder ohne Klassenlabel
+gehen beim SAM-3-Gesamtlauf als Gruppe `unlabeled` in die Maskenanalyse
+ein. Der Testsplit zur Klassifikation stammt aus den gelabelten Bildern.
+
+`prepare_splits` überprüft bereits vorhandene Analyse-Splits anhand ihrer
+Prüfsummen und der Rohdaten. Bei der Ersterstellung übernimmt es die
+Splits des Klassifikationsprojekts, falls diese vollständig vorliegen.
+Die eingecheckten Analyse-Splits wurden mangels Originalmanifesten
+stratifiziert im Verhältnis 70/15/15 mit Seed 42 rekonstruiert: 4.376
+Trainings-, 938 Validierungs- und 938 Testbilder.
+
 ### Masken
 
-Der Flächenanteil ist die Vereinigung aller Masken im Bild geteilt durch
-die gesamte Bildfläche. Überlappende Maskenpixel werden nur einmal
-gezählt. Die Tabelle pro Bild enthält auch Nullwerte; die
-Flächenstatistik pro Klasse betrachtet nur Bilder mit mindestens einer
-Maske. SAM-3-Vorhersagen sind keine manuellen Referenzmasken; die Zahl
-der Masken ist keine geprüfte Schiffszahl.
+Der Flächenanteil ist die Zahl der Pixel, die von mindestens einer Maske
+abgedeckt sind, geteilt durch die Gesamtzahl der Pixel im Bild.
+Überlappende Maskenpixel werden nur einmal gezählt. Die Tabelle pro Bild
+enthält auch Nullwerte; die Flächenstatistik pro Klasse betrachtet nur
+Bilder mit mindestens einer Maske. SAM-3-Vorhersagen sind keine manuellen
+Referenzmasken; die Zahl der Masken ist keine geprüfte Schiffszahl.
 
 ### Duplikate über Splits hinweg
 
@@ -71,7 +123,7 @@ Trainiert wird bis maximal 20 Epochen, mit Early Stopping nach drei
 Epochen ohne Verbesserung des Validierungs-Loss. Bewertet wird der
 beste Checkpoint nach Validierungs-Loss.
 
-Im **maskierten** Arm bleiben Pixel aus der Vereinigung aller SAM-3-
+In der **maskierten Variante** bleiben Pixel aus der Vereinigung aller SAM-3-
 Masken erhalten. Der Hintergrund wird durch den ImageNet-Mittelwert
 in RGB ersetzt. Bilder ohne Maske gehen unverändert ein, damit beide
 Varianten dieselbe Stichprobe behalten. Die Sensitivitätsanalyse
