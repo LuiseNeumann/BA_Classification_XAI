@@ -31,6 +31,10 @@ uv run --locked python -m scripts.prepare_splits
 uv run --locked python -m scripts.analyze_duplicates
 ```
 
+Die Aufrufe von `prepare_splits` und `analyze_duplicates` oben beziehen
+sich auf den ursprünglichen, vollständigen Split. Die Ergebnisse für
+den bereinigten Split sind bereits unter `auswertung/duplikate/` abgelegt.
+
 Sobald der SAM-3-Standardlauf abgeschlossen ist:
 
 ```bash
@@ -53,7 +57,7 @@ Sensitivitätsanalyse denselben Ordner verwenden.
 
 | Ordner unter `auswertung/` | Inhalt |
 |---|---|
-| [`klassenverteilung/`](auswertung/klassenverteilung/) | [`klassenverteilung.csv`](auswertung/klassenverteilung/klassenverteilung.csv) und Balkendiagramm für 6.252 Bilder mit Klassenlabel. |
+| [`klassenverteilung/`](auswertung/klassenverteilung/) | [`klassenverteilung.csv`](auswertung/klassenverteilung/klassenverteilung.csv) und Balkendiagramm für Bilder mit Klassenlabel. |
 | [`maskenanalyse/`](auswertung/maskenanalyse/) | `masken_pro_bild.csv` mit Maskenzahl und Flächenanteil; `masken_pro_klasse.csv` und Diagramm mit Verteilungen je Klasse und für `unlabeled`. |
 | [`splits/`](auswertung/splits/) | Gemeinsame `train.csv`, `val.csv` und `test.csv`; [`herkunft.json`](auswertung/splits/herkunft.json) dokumentiert Herkunft und SHA-256-Prüfsummen. |
 | [`duplikate/`](auswertung/duplikate/) | `aehnliche_paare.csv` mit splitübergreifenden Bildpaaren, `beispielpaare.jpg` und [`zusammenfassung.json`](auswertung/duplikate/zusammenfassung.json). |
@@ -63,25 +67,27 @@ Sensitivitätsanalyse denselben Ordner verwenden.
 
 Nach manueller Sichtung wurden drei Trainingsbilder und ein Testbild
 ausgeschlossen. Die Entscheidungen stehen in
-[`ausschluesse.csv`](auswertung/bereinigt/ausschluesse.csv). Die Split-Zuordnung
+[`ausschluesse.csv`](auswertung/ausschluesse.csv). Die Split-Zuordnung
 der übrigen Bilder bleibt gleich: **4.373 Training / 938 Validierung /
 937 Test**. Unter `../data/{train,val,test}/<klasse>/` liegen lokale
 Kopien der Originalbilder zur Durchsicht.
 
-Die [bereinigten Auswertungen](auswertung/bereinigt/) enthalten eigene
-[Split-CSV-Dateien](auswertung/bereinigt/splits/), Klassenverteilung,
-Maskenanalyse und Duplikatsuche. Bei gleicher pHash-Schwelle bleiben
+Die bereinigten [Split-CSV-Dateien](auswertung/splits/) und Berichte liegen
+direkt unter [`auswertung/`](auswertung/). Die ursprünglichen
+Splits und Ergebnisse liegen unter [`auswertung/alt/`](auswertung/alt/).
+Bei gleicher pHash-Schwelle bleiben
 **93 visuelle Kandidatenpaare** und **kein datei- oder pixelidentisches
 Paar** über Splitgrenzen hinweg. Die Maskenanalyse verwendet die
 vorhandenen SAM-3-Masken und berücksichtigt weiterhin die 2.680
 Wettbewerbsbilder ohne Klassenlabel.
 
 Aus `datenanalyse/` erzeugt `uv run --locked python -m scripts.prepare_cleaned_data`
-Bildkopien und Auswertungen, wenn die Zielordner noch nicht existieren.
+Bildkopien und eine gesonderte Neuberechnung unter `auswertung/bereinigt/`,
+wenn die Zielordner noch nicht existieren.
 Wenn die Auswertungen bereits vorliegen, lässt sich der lokale Bildordner
 allein mit `--images-only` erzeugen.
 
-## Ergebnisse
+## Historische Ergebnisse vor der Bereinigung
 
 - **Klassenverteilung:** Cargo ist mit 2.120 Bildern (33,91 %) die größte
   Klasse, Cruise mit 832 Bildern (13,31 %) die kleinste.
@@ -105,14 +111,14 @@ allein mit `--images-only` erzeugen.
 ### Datensatz und Splits
 
 Klassenverteilung, Duplikatsuche und Modellvergleich betrachten die
-6.252 gelabelten Bilder. Die 2.680 Wettbewerbsbilder ohne Klassenlabel
+gelabelten Bilder. Die 2.680 Wettbewerbsbilder ohne Klassenlabel
 gehen beim SAM-3-Gesamtlauf als Gruppe `unlabeled` in die Maskenanalyse
 ein. Der Testsplit zur Klassifikation stammt aus den gelabelten Bildern.
 
 `prepare_splits` überprüft bereits vorhandene Analyse-Splits anhand ihrer
 Prüfsummen und der Rohdaten. Bei der Ersterstellung übernimmt es die
 Splits des Klassifikationsprojekts, falls diese vollständig vorliegen.
-Die eingecheckten Analyse-Splits wurden mangels Originalmanifesten
+Die ursprünglichen Analyse-Splits wurden mangels Originalmanifesten
 stratifiziert im Verhältnis 70/15/15 mit Seed 42 rekonstruiert: 4.376
 Trainings-, 938 Validierungs- und 938 Testbilder.
 
@@ -127,13 +133,33 @@ Referenzmasken; die Zahl der Masken ist keine geprüfte Schiffszahl.
 
 ### Duplikate über Splits hinweg
 
-Dateiidentische Paare werden per SHA‑256 gefunden, pixelidentische
-Bilder über die dekodierten RGB-Pixel und ihre Abmessungen. Zusätzlich
-werden 63-Bit-pHashes mit Hamming-Distanz bis einschließlich 6 verglichen.
+[`fingerprint()`](scripts/analyze_duplicates.py) berechnet pro Bild
+drei Fingerabdrücke: SHA‑256 der Dateibytes, SHA‑256 der Abmessungen
+und dekodierten RGB-Pixel sowie einen perceptual hash (pHash). Für den
+pHash wird das Bild auf `32 × 32` Graustufenpixel verkleinert. Die
+diskrete Kosinustransformation liefert Frequenzkoeffizienten; verwendet
+wird der `8 × 8`-Block mit niedrigen Frequenzen ohne den ersten
+Helligkeitskoeffizienten. Jeder der 63 übrigen Werte wird mit dem
+Median dieser Werte verglichen und so in ein Bit übersetzt.
+
+`find_matches()` prüft Training–Validierung, Training–Test und
+Validierung–Test. Gleiche Dateihashes ergeben `dateiidentisch`, gleiche
+Pixelhashes `pixelidentisch`. Andernfalls markiert das Skript Paare mit
+höchstens sechs abweichenden pHash-Bits als `visueller_kandidat`.
 Ähnlicher Bildaufbau kann auch bei unterschiedlichen Schiffen zu
-Treffern führen. Solche Paare sind **Kandidaten**, keine bestätigten Duplikate.
-Stark andere Perspektiven auf dasselbe Schiff werden nicht
-systematisch erkannt.
+Treffern führen; eine pHash-Distanz von null bedeutet keine
+Pixelidentität. Andere Perspektiven auf dasselbe Schiff werden nicht
+systematisch erkannt. Die Bilder werden erst nach Sichtung und einer
+separat dokumentierten Entscheidung aus dem Split genommen.
+
+Das Skript trennt die eigentliche Suche (`analyze_splits()`) von der
+Vorbereitung der Manifeste. Der Standardaufruf validiert gegen den
+vollständigen Rohdatensatz und erwartet alle 6.252 gelabelten Bilder.
+Der bereits berechnete bereinigte Bericht beruht auf den separat
+gefilterten Manifesten mit 6.248 Bildern. Die
+[aktuelle Paarliste](auswertung/duplikate/aehnliche_paare.csv) enthält
+93 Kandidaten; die [archivierte Paarliste](auswertung/alt/duplikate/aehnliche_paare.csv)
+enthält die Paare vor der manuellen Sichtung.
 
 ### Original gegen maskiert
 

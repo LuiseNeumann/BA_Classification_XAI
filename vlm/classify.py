@@ -69,12 +69,14 @@ def candidate_scores(logits, candidate_ids):
     log_probs = logits.float().log_softmax(dim=-1)
     scores = []
     for row, tokens in enumerate(candidate_ids):
+        # The retained logits start at the final prompt position in every row.
         positions = torch.arange(len(tokens), device=logits.device)
         scores.append(log_probs[row, positions, tokens].mean())
     return torch.stack(scores)
 
 
 def classify_image(image, model, processor, prompt, candidate_ids):
+    """Score the five possible answers for one image without free-text generation."""
     inputs = processor(
         text=[prompt + label for label in CLASSES],
         images=[image] * len(CLASSES),

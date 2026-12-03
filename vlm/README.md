@@ -84,14 +84,26 @@ gespeicherten übereinstimmt. Für einen neuen Lauf `--output` angeben.
   alle Decoder-Schichten und Residualverbindungen nach
   [Abnar & Zuidema (2020)](https://aclanthology.org/2020.acl-main.385/).
   Die erste Query-Position ist für alle Klassen gemeinsam; bei Wörtern
-  mit nur einem Token unterscheiden sich diese Karten daher nicht nach
-  der gewählten Zielklasse.
+  mit nur einem Token unterscheiden sich direkte Attention und Rollout
+  daher nicht nach der gewählten Zielklasse.
 - **DecAF (Einzelbild):** V-Max-gewichteter Rollout ab Schichtindex 14
   nach [Han et al. (2026), § 3.2–3.3](https://arxiv.org/html/2510.19592v2#S3).
   Am letzten Prompt-Token wird die geglättete Attention des
   Hintergrund-Prompts von der Karte des Klassifikations-Prompts
   abgezogen. Negative Differenzen werden auf null gesetzt. Die
   Einzelbild-Adaption nutzt weder Video-Fusion noch SAM2.
+
+In [`attention.py`](attention.py) liefert `visual_grid()` die Positionen
+der Bildtokens innerhalb der gemeinsamen Bild-Text-Sequenz und ihr
+zweidimensionales Raster. `attention_maps()` liest aus der letzten
+Schicht die Zeilen der Antwort-Queries und die Spalten der Bildtokens.
+Für die direkte Karte mittelt es über Köpfe und Antwort-Queries. Für
+Rollout mittelt `rollout()` zuerst die Köpfe jeder Schicht (`A`), addiert
+die Identitätsmatrix `I` und multipliziert die Matrizen `(A + I) / 2`
+in Schichtreihenfolge. Das berücksichtigt indirekte Pfade über frühere
+Tokens. Die V-Max-Variante gewichtet die Köpfe vorher: Pro Query zählt
+das Maximum über die Bildtokens, dann wird über die Queries gemittelt
+und durch den größten Kopfwert geteilt.
 
 Für **Patch-Occlusion** werden rund 20 % der Bildtoken-Zellen durch den
 Mittelwert der Qwen-Vorverarbeitung ersetzt. `occlusion.csv` vergleicht den

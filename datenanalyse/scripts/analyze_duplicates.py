@@ -31,12 +31,16 @@ class Fingerprint:
 
 
 def fingerprint(row):
+    """Fingerprint the file bytes, the decoded RGB pixels and the coarse visual structure."""
     path = CLASSIFICATION / row.path
     content_hash = sha256(path.read_bytes()).digest()
     with Image.open(path) as source:
         rgb = source.convert("RGB")
+        # Include the dimensions: the same byte sequence could be reshaped into another image.
         pixel_hash = sha256(f"{rgb.width}x{rgb.height}:".encode() + rgb.tobytes()).digest()
         scaled = rgb.convert("L").resize((32, 32), Image.Resampling.LANCZOS)
+
+    # Ignore the first coefficient (global brightness) and binarize the remaining 63 values.
     coefficients = dctn(np.asarray(scaled, dtype=np.float64), norm="ortho")[:8, :8].ravel()[1:]
     bits = np.packbits(coefficients > np.median(coefficients))
     return Fingerprint(row.path, row.label, content_hash, pixel_hash, int.from_bytes(bits.tobytes(), "big"))
@@ -44,8 +48,10 @@ def fingerprint(row):
 
 def find_matches(splits, threshold):
     matches = []
+    # Compare each unordered pair of splits, never two images from the same split.
     for (name_a, images_a), (name_b, images_b) in combinations(splits.items(), 2):
         for a, b in product(images_a, images_b):
+            # XOR marks differing pHash bits. Exact matches take precedence over this distance.
             distance = (a.perceptual_hash ^ b.perceptual_hash).bit_count()
             if a.file_hash == b.file_hash:
                 kind = KINDS[0]

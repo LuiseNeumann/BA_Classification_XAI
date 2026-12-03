@@ -31,6 +31,7 @@ METHODS = ("Direkte Attention", "Attention Rollout", "DecAF (Einzelbild)")
 
 
 def select_sample(split, run, seed):
+    """Draw one image per true class from the exact split used by the saved predictions."""
     settings = json.loads((run / "run_config.json").read_text(encoding="utf-8"))
     expected = {
         "model": MODEL, "revision": REVISION, "prompt": TEST_PROMPT, "image_pixels": IMAGE_SIZE,
@@ -61,9 +62,11 @@ def image_inputs(processor, image, prompt, device):
 
 
 def visual_grid(inputs, processor):
+    """Locate the decoder's image tokens and recover their two-dimensional grid."""
     frames, height, width = inputs.image_grid_thw[0].tolist()
     merge = processor.image_processor.merge_size
     tokens = inputs.input_ids[0].eq(processor.image_token_id).nonzero(as_tuple=True)[0]
+    # image_grid_thw describes the vision patches before the spatial merge.
     shape = (height // merge, width // merge)
     if (
         frames != 1 or height % merge or width % merge
@@ -75,15 +78,18 @@ def visual_grid(inputs, processor):
 
 
 def rollout(attentions, length, visual_tokens, *, vision_weighted=False):
+    """Compose the head-averaged attention matrices, including residual connections."""
     identity = torch.eye(length, device=visual_tokens.device)
     result = identity
     for layer in attentions:
+        # Tensor axes: batch, head, query token, key token.
         heads = layer[0, :, :length, :length].float()
         if vision_weighted:
-            # V-Max weights heads by their largest visual attention per query.
+            # V-Max: take each query's maximum over image keys, then average the queries.
             weights = heads[:, :, visual_tokens].amax(dim=-1).mean(dim=-1)
             weights = weights / weights.max().clamp_min(torch.finfo(weights.dtype).tiny)
             heads = heads * weights[:, None, None]
+        # Adding the identity models the shortcut that keeps a token's own representation.
         transition = (heads.mean(dim=0) + identity) / 2
         result = transition @ result
     return result
@@ -98,19 +104,21 @@ def smooth(heatmap):
 
 
 def attention_maps(model, processor, image, inputs, tokens, prompt_length, background_text):
+    """Compute direct attention, standard rollout and the single-image DecAF contrast."""
     visual_tokens, shape = visual_grid(inputs, processor)
     result = model(**inputs, use_cache=False, output_attentions=True, logits_to_keep=len(tokens) + 1)
     layers = result.attentions
     if layers is None or len(layers) <= DECAF_START_LAYER:
         raise RuntimeError("The model did not return the expected Decoder attentions")
 
-    # Use the same query positions as the token scores of the selected class.
+    # The query immediately before each answer token predicts it. The first is shared by all classes.
     queries = slice(prompt_length - 1, prompt_length - 1 + len(tokens))
     direct = layers[-1][0, :, queries, :][:, :, visual_tokens].float().mean(dim=(0, 1))
     full_rollout = rollout(layers, inputs.input_ids.shape[1], visual_tokens)
     standard = full_rollout[queries][:, visual_tokens].mean(dim=0)
 
-    # DecAF uses the last query token before the answer, for both prompts.
+    # DecAF compares the last prompt token in two prompts. Crop answer tokens before computing
+    # the foreground head weights, so both forward passes use only their respective prompt.
     foreground = rollout(layers[DECAF_START_LAYER:], prompt_length, visual_tokens, vision_weighted=True)
     background = image_inputs(processor, image, render_prompt(processor, background_text), model.device)
     background_tokens, background_shape = visual_grid(background, processor)
@@ -130,6 +138,7 @@ def attention_maps(model, processor, image, inputs, tokens, prompt_length, backg
 
 
 def occlusion(model, inputs, tokens, maps, baseline, merge, rng):
+    """Measure the change in the original class score after masking ranked or random cells."""
     n_cells = maps[0].numel()
     n_hidden = max(1, round(n_cells * OCCLUDED_SHARE))
     # The processor packs each merged image token as merge**2 consecutive input patches.
@@ -142,6 +151,7 @@ def occlusion(model, inputs, tokens, maps, baseline, merge, rng):
         logits = model(**occluded, use_cache=False, logits_to_keep=len(tokens) + 1).logits
         return baseline - float(candidate_scores(logits, [tokens])[0])
 
+    # All methods share these same random masks, with an equal number of affected cells.
     control = mean(score_drop(rng.sample(range(n_cells), n_hidden)) for _ in range(RANDOM_REPEATS))
     rows = []
     for method, heatmap in zip(METHODS, maps, strict=True):
@@ -150,6 +160,7 @@ def occlusion(model, inputs, tokens, maps, baseline, merge, rng):
         flat = heatmap.flatten()
         top = None
         if flat.max() > flat.min():
+            # A flat map has no meaningful ranking; ties otherwise keep raster order.
             top = score_drop(torch.argsort(flat, descending=True, stable=True)[:n_hidden])
         rows.append({
             "methode": method, "rasterzellen": n_cells, "abgedeckt": n_hidden,
@@ -168,6 +179,7 @@ def save_panel(output, image, sample, maps):
         axis.set_title(title)
         axis.set_axis_off()
     for axis, heatmap in zip(axes[1:], maps, strict=True):
+        # Rescale only for display. Nearest-neighbor keeps the model's grid visible.
         values = heatmap.cpu().numpy()
         spread = values.max() - values.min()
         if spread == 0:
