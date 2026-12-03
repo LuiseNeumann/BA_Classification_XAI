@@ -84,17 +84,10 @@ def save_examples(matches, output):
     sheet.save(output / "beispielpaare.jpg", quality=92)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--threshold", type=int, default=6, help="Maximum Hamming distance among 63 pHash bits")
-    args = parser.parse_args()
-    if not 0 <= args.threshold <= 63:
-        parser.error("--threshold must be between 0 and 63")
-    provenance = prepare_splits()
-    splits = {name: [fingerprint(row) for row in split.itertuples(index=False)]
-              for name, split in load_splits(SPLITS).items()}
-    matches = find_matches(splits, args.threshold)
-    output = OUTPUT / "duplikate"
+def analyze_splits(splits, split_hashes, threshold, output):
+    fingerprints = {name: [fingerprint(row) for row in split.itertuples(index=False)]
+                    for name, split in splits.items()}
+    matches = find_matches(fingerprints, threshold)
     output.mkdir(parents=True, exist_ok=True)
     with (output / "aehnliche_paare.csv").open("w", newline="", encoding="utf-8") as target:
         writer = csv.DictWriter(target, fieldnames=FIELDS)
@@ -106,8 +99,8 @@ def main():
     }
     test_pairs = [row for row in matches if row["split_b"] == "test"]
     summary = {
-        "split_sha256": provenance["sha256"],
-        "phash_bits": 63, "phash_schwelle": args.threshold,
+        "split_sha256": split_hashes,
+        "phash_bits": 63, "phash_schwelle": threshold,
         "anzahl_paare_nach_typ": dict(Counter(row["typ"] for row in matches)),
         "anzahl_paare_nach_split": pair_types,
         "paare_mit_unterschiedlichem_label": sum(row["klasse_a"] != row["klasse_b"] for row in matches),
@@ -117,6 +110,16 @@ def main():
     (output / "zusammenfassung.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     save_examples(matches, output)
     print(json.dumps(summary, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--threshold", type=int, default=6, help="Maximum Hamming distance among 63 pHash bits")
+    args = parser.parse_args()
+    if not 0 <= args.threshold <= 63:
+        parser.error("--threshold must be between 0 and 63")
+    provenance = prepare_splits()
+    analyze_splits(load_splits(SPLITS), provenance["sha256"], args.threshold, OUTPUT / "duplikate")
 
 
 if __name__ == "__main__":

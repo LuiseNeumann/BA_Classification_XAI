@@ -13,24 +13,15 @@ from scripts.paths import OUTPUT, RAW
 from cnn.config import CLASSES, ID_TO_CLASS
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=RAW)
-    parser.add_argument("--output", type=Path, default=OUTPUT / "klassenverteilung")
-    args = parser.parse_args()
-
-    counts = dict.fromkeys(CLASSES, 0)
-    with (args.dataset / "train" / "train.csv").open(encoding="utf-8-sig", newline="") as source:
-        for row in csv.DictReader(source):
-            counts[ID_TO_CLASS[int(row["category"])]] += 1
+def write_distribution(counts, output):
     total = sum(counts.values())
     if total == 0:
         raise ValueError("No labeled images found")
     classes = sorted(counts, key=counts.__getitem__, reverse=True)
     values = [counts[label] for label in classes]
-    args.output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
 
-    with (args.output / "klassenverteilung.csv").open("w", encoding="utf-8", newline="") as target:
+    with (output / "klassenverteilung.csv").open("w", encoding="utf-8", newline="") as target:
         writer = csv.writer(target)
         writer.writerow(("klasse", "anzahl", "anteil_prozent"))
         writer.writerows((label, count, f"{100 * count / total:.2f}") for label, count in zip(classes, values))
@@ -57,8 +48,21 @@ def main():
     axes.tick_params(axis="both", length=0, pad=5)
     for spine in axes.spines.values():
         spine.set_visible(False)
-    figure.savefig(args.output / "klassenverteilung.png", dpi=180)
-    print(f"{total} labeled images: {counts}. Chart saved in {args.output}.")
+    figure.savefig(output / "klassenverteilung.png", dpi=180)
+    print(f"{total} labeled images: {counts}. Chart saved in {output}.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, default=RAW)
+    parser.add_argument("--output", type=Path, default=OUTPUT / "klassenverteilung")
+    args = parser.parse_args()
+
+    counts = dict.fromkeys(CLASSES, 0)
+    with (args.dataset / "train" / "train.csv").open(encoding="utf-8-sig", newline="") as source:
+        for row in csv.DictReader(source):
+            counts[ID_TO_CLASS[int(row["category"])]] += 1
+    write_distribution(counts, args.output)
 
 
 if __name__ == "__main__":

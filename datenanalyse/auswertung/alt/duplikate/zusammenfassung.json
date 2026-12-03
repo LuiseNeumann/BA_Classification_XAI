@@ -1,0 +1,28 @@
+{
+  "split_sha256": {
+    "train": "ede40209ff4fc278c501568e8b14265c493094b853452b04867eaf18b7de0b8d",
+    "val": "6daff53c838d875f8b2d96e076bd3c16b579e42e06940babbaf8ba3817491653",
+    "test": "e185db63d9d1b8f426f29d67a3e1ed8f133b5ae4cfbe2f8d80e53c150810f560"
+  },
+  "phash_bits": 63,
+  "phash_schwelle": 6,
+  "anzahl_paare_nach_typ": {
+    "dateiidentisch": 1,
+    "visueller_kandidat": 96
+  },
+  "anzahl_paare_nach_split": {
+    "train-val": {
+      "visueller_kandidat": 32
+    },
+    "train-test": {
+      "dateiidentisch": 1,
+      "visueller_kandidat": 53
+    },
+    "val-test": {
+      "visueller_kandidat": 11
+    }
+  },
+  "paare_mit_unterschiedlichem_label": 49,
+  "testbilder_mit_exaktem_paar": 1,
+  "testbilder_mit_mindestens_einem_paar": 42
+}

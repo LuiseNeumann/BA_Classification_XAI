@@ -1,0 +1,15 @@
+{
+  "source": "recreated_from_original_labels",
+  "seed_if_recreated": 42,
+  "scikit_learn": "1.9.1",
+  "sizes": {
+    "train": 4376,
+    "val": 938,
+    "test": 938
+  },
+  "sha256": {
+    "train": "ede40209ff4fc278c501568e8b14265c493094b853452b04867eaf18b7de0b8d",
+    "val": "6daff53c838d875f8b2d96e076bd3c16b579e42e06940babbaf8ba3817491653",
+    "test": "e185db63d9d1b8f426f29d67a3e1ed8f133b5ae4cfbe2f8d80e53c150810f560"
+  }
+}

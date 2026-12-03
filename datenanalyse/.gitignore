@@ -3,3 +3,4 @@ __pycache__/
 /auswertung/.splits.lock
 /auswertung/.splits-*/
 /auswertung/modellvergleich/
+/auswertung/vergleich_cnn_vlm/

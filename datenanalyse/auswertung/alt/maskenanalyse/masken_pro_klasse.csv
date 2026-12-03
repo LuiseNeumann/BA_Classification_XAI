@@ -1,0 +1,7 @@
+klasse,bilder,keine_maske,eine_maske,mehrere_masken,median_flaeche_prozent_bei_treffern,q25_flaeche_prozent_bei_treffern,q75_flaeche_prozent_bei_treffern
+cargo,2120,9,1656,455,19.4168,13.7965,26.6674
+military,1167,4,849,314,17.6155,13.3006,22.9894
+carrier,916,0,725,191,26.4649,19.4045,35.5623
+cruise,832,5,23,804,17.7381,12.6553,24.7752
+tanker,1217,1,985,231,19.0132,13.7309,25.7381
+unlabeled,2680,4,1785,891,19.2867,13.7643,26.4816

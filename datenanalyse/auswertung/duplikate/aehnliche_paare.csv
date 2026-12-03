@@ -1,9 +1,5 @@
 split_a,split_b,bild_a,bild_b,klasse_a,klasse_b,typ,phash_distanz
-train,test,data/raw/train/images/620078.jpg,data/raw/train/images/622583.jpg,military,military,dateiidentisch,0
-train,val,data/raw/train/images/2092561.jpg,data/raw/train/images/2666104.jpg,military,military,visueller_kandidat,0
-train,val,data/raw/train/images/2259786.jpg,data/raw/train/images/2149588.jpg,military,military,visueller_kandidat,2
 train,val,data/raw/train/images/2782202.jpg,data/raw/train/images/2802586.jpg,cargo,tanker,visueller_kandidat,2
-train,val,data/raw/train/images/2838669.jpg,data/raw/train/images/2838610.jpg,carrier,carrier,visueller_kandidat,2
 train,val,data/raw/train/images/2866015.jpg,data/raw/train/images/2855960.jpg,tanker,cargo,visueller_kandidat,2
 train,test,data/raw/train/images/2868679.jpg,data/raw/train/images/2894327.jpg,carrier,carrier,visueller_kandidat,2
 train,test,data/raw/train/images/2908292.jpg,data/raw/train/images/2858387.jpg,carrier,carrier,visueller_kandidat,2

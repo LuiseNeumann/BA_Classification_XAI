@@ -1,0 +1,3 @@
+[submodule "Ship_Classification_EfficientNet"]
+	path = Ship_Classification_EfficientNet
+	url = https://github.com/LuiseNeumann/Ship_Classification_EfficientNet.git

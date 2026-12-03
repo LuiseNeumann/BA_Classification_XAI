@@ -14,8 +14,10 @@ from scripts.paths import OUTPUT, RAW
 from cnn.config import CLASSES
 
 
-def rows_with_area():
+def rows_with_area(excluded=()):
     for row in prediction_rows():
+        if row["image"] in excluded:
+            continue
         if row["status"] not in {"detected", "no_detection"}:
             raise ValueError(f"Cannot analyze failed image {row['image']}")
         paths = mask_paths(row)
@@ -73,15 +75,17 @@ def plot(images, summary, output):
     plt.close(fig)
 
 
-def main():
-    output = OUTPUT / "maskenanalyse"
+def write_mask_analysis(images, output):
     output.mkdir(parents=True, exist_ok=True)
-    images = pd.DataFrame(rows_with_area())
     summary = summarize(images, (*CLASSES, "unlabeled"))
     images.to_csv(output / "masken_pro_bild.csv", index=False, float_format="%.4f")
     summary.to_csv(output / "masken_pro_klasse.csv", index=False, float_format="%.4f")
     plot(images, summary, output)
     print(summary.to_string(index=False))
+
+
+def main():
+    write_mask_analysis(pd.DataFrame(rows_with_area()), OUTPUT / "maskenanalyse")
 
 
 if __name__ == "__main__":

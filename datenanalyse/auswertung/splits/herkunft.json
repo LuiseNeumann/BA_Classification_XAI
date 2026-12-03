@@ -1,15 +1,18 @@
 {
-  "source": "recreated_from_original_labels",
-  "seed_if_recreated": 42,
-  "scikit_learn": "1.9.1",
-  "sizes": {
-    "train": 4376,
-    "val": 938,
-    "test": 938
-  },
-  "sha256": {
+  "source": "manual_duplicate_review",
+  "source_split_sha256": {
     "train": "ede40209ff4fc278c501568e8b14265c493094b853452b04867eaf18b7de0b8d",
     "val": "6daff53c838d875f8b2d96e076bd3c16b579e42e06940babbaf8ba3817491653",
     "test": "e185db63d9d1b8f426f29d67a3e1ed8f133b5ae4cfbe2f8d80e53c150810f560"
+  },
+  "sizes": {
+    "train": 4373,
+    "val": 938,
+    "test": 937
+  },
+  "sha256": {
+    "train": "b376217a1bb4f12aa840e57df3a962f6d57329486875a475f52b87dc12879918",
+    "val": "6daff53c838d875f8b2d96e076bd3c16b579e42e06940babbaf8ba3817491653",
+    "test": "de59bb4aa6c97644edb0e0992262d38564b4eae94aa990d055f0fa964bd22934"
   }
 }

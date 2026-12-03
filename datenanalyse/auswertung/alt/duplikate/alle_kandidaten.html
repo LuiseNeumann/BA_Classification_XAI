@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duplikatsuche – alle Bildpaare</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172633; background: #f3f6f7; }
+    body { max-width: 90rem; margin: auto; padding: 1.5rem; }
+    h1 { margin: 0 0 .4rem; }
+    header p { max-width: 78ch; }
+    nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+    nav a { border: 1px solid #bfd4d8; background: #fff; padding: .5rem .75rem; border-radius: .4rem; text-decoration: none; }
+    a { color: #175c63; }
+    nav span, .count { color: #46636f; font-size: .85em; font-weight: 500; }
+    .count { margin-left: .3em; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 33rem), 1fr)); gap: .75rem; }
+    .pair { background: white; border: 1px solid #d5dfe2; border-radius: .55rem; padding: .7rem; }
+    .pair:target { outline: 2px solid #16766f; }
+    .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin-bottom: .6rem; }
+    .number { text-decoration: none; font-variant-numeric: tabular-nums; }
+    .tag { border-radius: .3rem; padding: .14rem .42rem; font-size: .8rem; }
+    .different { background: #fff0d4; color: #704300; }
+    .confirmed { background: #ddf2eb; color: #21564c; }
+    .images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    figure { min-width: 0; margin: 0; }
+    .photo { display: block; background: #edf2f4; border-radius: .35rem; }
+    img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+    figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .5rem; margin-top: .35rem; font-size: .9rem; }
+    code { overflow-wrap: anywhere; }
+    footer { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Alle Bildpaare der Duplikatsuche</h1>
+  <p><strong>96 pHash-Kandidaten</strong> und <strong>1 bestätigtes Duplikat</strong> aus unterschiedlichen Splits. Bei 49 Kandidatenpaaren unterscheiden sich die Klassenlabels.</p>
+  <p>Die Kandidaten haben eine pHash-Hamming-Distanz von höchstens 6 bei 63 Bits. Ein kleiner Abstand zeigt Bildähnlichkeit an; auch Distanz 0 allein beweist kein Duplikat. Die Paare sind je Gruppe nach Distanz sortiert. Ein Klick öffnet das Originalbild.</p>
+  <nav aria-label="Splitgruppen"><a href="#identisch">Bestätigte Duplikate <span>1</span></a>
+<a href="#train-test">Training ↔ Test <span>53</span></a>
+<a href="#val-test">Validierung ↔ Test <span>11</span></a>
+<a href="#train-val">Training ↔ Validierung <span>32</span></a></nav>
+</header>
+<main>
+<section id="identisch">
+      <h2>Bestätigte Duplikate <span class="count">1</span></h2>
+      <div class="gallery"><article class="pair" id="paar-1">
+      <div class="meta"><a class="number" href="#paar-1">#01</a><strong>pHash-Distanz 0</strong><span class="tag confirmed">Dateiidentisch (SHA-256)</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/620078.jpg" target="_blank" rel="noopener" aria-label="Originalbild 620078.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/620078.jpg" alt="Schiffsbild 620078.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>620078.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/622583.jpg" target="_blank" rel="noopener" aria-label="Originalbild 622583.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/622583.jpg" alt="Schiffsbild 622583.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>military</strong></span> <code>622583.jpg</code></figcaption>
+    </figure></div>
+    </article></div>
+    </section>
+<section id="train-test">
+      <h2>Training ↔ Test <span class="count">53</span></h2>
+      <div class="gallery"><article class="pair" id="paar-2">
+      <div class="meta"><a class="number" href="#paar-2">#02</a><strong>pHash-Distanz 2</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868679.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868679.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868679.jpg" alt="Schiffsbild 2868679.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2868679.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2894327.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2894327.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2894327.jpg" alt="Schiffsbild 2894327.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2894327.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-3">
+      <div class="meta"><a class="number" href="#paar-3">#03</a><strong>pHash-Distanz 2</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2908292.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2908292.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2908292.jpg" alt="Schiffsbild 2908292.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2908292.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2858387.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2858387.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2858387.jpg" alt="Schiffsbild 2858387.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2858387.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-4">
+      <div class="meta"><a class="number" href="#paar-4">#04</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823091.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2823091.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823091.jpg" alt="Schiffsbild 2823091.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2823091.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2833329.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2833329.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2833329.jpg" alt="Schiffsbild 2833329.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2833329.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-5">
+      <div class="meta"><a class="number" href="#paar-5">#05</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2825233.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2825233.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2825233.jpg" alt="Schiffsbild 2825233.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2825233.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2878235.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" alt="Schiffsbild 2878235.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2878235.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-6">
+      <div class="meta"><a class="number" href="#paar-6">#06</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841556.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2841556.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841556.jpg" alt="Schiffsbild 2841556.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2841556.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2844287.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2844287.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2844287.jpg" alt="Schiffsbild 2844287.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2844287.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-7">
+      <div class="meta"><a class="number" href="#paar-7">#07</a><strong>pHash-Distanz 4</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847678.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2847678.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847678.jpg" alt="Schiffsbild 2847678.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2847678.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2821128.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2821128.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2821128.jpg" alt="Schiffsbild 2821128.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2821128.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-8">
+      <div class="meta"><a class="number" href="#paar-8">#08</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2857353.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2857353.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2857353.jpg" alt="Schiffsbild 2857353.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2857353.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794367.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2794367.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794367.jpg" alt="Schiffsbild 2794367.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2794367.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-9">
+      <div class="meta"><a class="number" href="#paar-9">#09</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2884444.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2884444.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2884444.jpg" alt="Schiffsbild 2884444.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2884444.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2898537.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" alt="Schiffsbild 2898537.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2898537.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-10">
+      <div class="meta"><a class="number" href="#paar-10">#10</a><strong>pHash-Distanz 4</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2891010.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2891010.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2891010.jpg" alt="Schiffsbild 2891010.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2891010.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862152.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2862152.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862152.jpg" alt="Schiffsbild 2862152.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2862152.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-11">
+      <div class="meta"><a class="number" href="#paar-11">#11</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2156632.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2156632.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2156632.jpg" alt="Schiffsbild 2156632.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cruise</strong></span> <code>2156632.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2156629.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2156629.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2156629.jpg" alt="Schiffsbild 2156629.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cruise</strong></span> <code>2156629.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-12">
+      <div class="meta"><a class="number" href="#paar-12">#12</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2335456.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2335456.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2335456.jpg" alt="Schiffsbild 2335456.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2335456.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2829294.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2829294.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2829294.jpg" alt="Schiffsbild 2829294.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2829294.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-13">
+      <div class="meta"><a class="number" href="#paar-13">#13</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782210.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2782210.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782210.jpg" alt="Schiffsbild 2782210.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2782210.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2860265.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2860265.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2860265.jpg" alt="Schiffsbild 2860265.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2860265.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-14">
+      <div class="meta"><a class="number" href="#paar-14">#14</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2784298.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2784298.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2784298.jpg" alt="Schiffsbild 2784298.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2784298.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2878235.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" alt="Schiffsbild 2878235.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2878235.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-15">
+      <div class="meta"><a class="number" href="#paar-15">#15</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2788329.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2788329.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2788329.jpg" alt="Schiffsbild 2788329.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2788329.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808755.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808755.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808755.jpg" alt="Schiffsbild 2808755.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2808755.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-16">
+      <div class="meta"><a class="number" href="#paar-16">#16</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2792419.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2792419.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2792419.jpg" alt="Schiffsbild 2792419.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2792419.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794451.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2794451.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794451.jpg" alt="Schiffsbild 2794451.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2794451.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-17">
+      <div class="meta"><a class="number" href="#paar-17">#17</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798521.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2798521.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798521.jpg" alt="Schiffsbild 2798521.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2798521.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882332.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2882332.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882332.jpg" alt="Schiffsbild 2882332.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2882332.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-18">
+      <div class="meta"><a class="number" href="#paar-18">#18</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802609.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2802609.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802609.jpg" alt="Schiffsbild 2802609.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2802609.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823086.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2823086.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823086.jpg" alt="Schiffsbild 2823086.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2823086.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-19">
+      <div class="meta"><a class="number" href="#paar-19">#19</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808704.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808704.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808704.jpg" alt="Schiffsbild 2808704.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2808704.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2495599.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2495599.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2495599.jpg" alt="Schiffsbild 2495599.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>military</strong></span> <code>2495599.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-20">
+      <div class="meta"><a class="number" href="#paar-20">#20</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808761.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808761.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808761.jpg" alt="Schiffsbild 2808761.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2808761.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2829250.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2829250.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2829250.jpg" alt="Schiffsbild 2829250.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2829250.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-21">
+      <div class="meta"><a class="number" href="#paar-21">#21</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816956.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816956.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816956.jpg" alt="Schiffsbild 2816956.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2816956.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849819.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" alt="Schiffsbild 2849819.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2849819.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-22">
+      <div class="meta"><a class="number" href="#paar-22">#22</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816989.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816989.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816989.jpg" alt="Schiffsbild 2816989.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2816989.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794367.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2794367.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794367.jpg" alt="Schiffsbild 2794367.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2794367.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-23">
+      <div class="meta"><a class="number" href="#paar-23">#23</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819039.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2819039.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819039.jpg" alt="Schiffsbild 2819039.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2819039.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2821128.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2821128.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2821128.jpg" alt="Schiffsbild 2821128.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2821128.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-24">
+      <div class="meta"><a class="number" href="#paar-24">#24</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823091.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2823091.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2823091.jpg" alt="Schiffsbild 2823091.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2823091.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796400.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2796400.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796400.jpg" alt="Schiffsbild 2796400.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2796400.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-25">
+      <div class="meta"><a class="number" href="#paar-25">#25</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2825203.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2825203.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2825203.jpg" alt="Schiffsbild 2825203.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2825203.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816943.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816943.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816943.jpg" alt="Schiffsbild 2816943.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2816943.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-26">
+      <div class="meta"><a class="number" href="#paar-26">#26</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2831444.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2831444.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2831444.jpg" alt="Schiffsbild 2831444.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2831444.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2898537.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" alt="Schiffsbild 2898537.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2898537.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-27">
+      <div class="meta"><a class="number" href="#paar-27">#27</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837655.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2837655.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837655.jpg" alt="Schiffsbild 2837655.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2837655.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/1582760.jpg" target="_blank" rel="noopener" aria-label="Originalbild 1582760.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/1582760.jpg" alt="Schiffsbild 1582760.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cruise</strong></span> <code>1582760.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-28">
+      <div class="meta"><a class="number" href="#paar-28">#28</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841667.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2841667.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841667.jpg" alt="Schiffsbild 2841667.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2841667.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2858387.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2858387.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2858387.jpg" alt="Schiffsbild 2858387.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2858387.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-29">
+      <div class="meta"><a class="number" href="#paar-29">#29</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847678.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2847678.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847678.jpg" alt="Schiffsbild 2847678.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2847678.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816943.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816943.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816943.jpg" alt="Schiffsbild 2816943.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2816943.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-30">
+      <div class="meta"><a class="number" href="#paar-30">#30</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849755.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849755.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849755.jpg" alt="Schiffsbild 2849755.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2849755.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880350.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2880350.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880350.jpg" alt="Schiffsbild 2880350.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2880350.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-31">
+      <div class="meta"><a class="number" href="#paar-31">#31</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862012.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2862012.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862012.jpg" alt="Schiffsbild 2862012.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2862012.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849819.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" alt="Schiffsbild 2849819.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2849819.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-32">
+      <div class="meta"><a class="number" href="#paar-32">#32</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868024.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868024.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868024.jpg" alt="Schiffsbild 2868024.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2868024.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849819.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" alt="Schiffsbild 2849819.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2849819.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-33">
+      <div class="meta"><a class="number" href="#paar-33">#33</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870140.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2870140.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870140.jpg" alt="Schiffsbild 2870140.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2870140.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2878235.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" alt="Schiffsbild 2878235.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2878235.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-34">
+      <div class="meta"><a class="number" href="#paar-34">#34</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870149.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2870149.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870149.jpg" alt="Schiffsbild 2870149.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2870149.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882332.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2882332.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882332.jpg" alt="Schiffsbild 2882332.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2882332.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-35">
+      <div class="meta"><a class="number" href="#paar-35">#35</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2871436.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2871436.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2871436.jpg" alt="Schiffsbild 2871436.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2871436.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870117.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2870117.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2870117.jpg" alt="Schiffsbild 2870117.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2870117.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-36">
+      <div class="meta"><a class="number" href="#paar-36">#36</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2872141.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2872141.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2872141.jpg" alt="Schiffsbild 2872141.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2872141.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2878235.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" alt="Schiffsbild 2878235.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2878235.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-37">
+      <div class="meta"><a class="number" href="#paar-37">#37</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2872999.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2872999.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2872999.jpg" alt="Schiffsbild 2872999.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2872999.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849490.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849490.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849490.jpg" alt="Schiffsbild 2849490.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2849490.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-38">
+      <div class="meta"><a class="number" href="#paar-38">#38</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2874192.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2874192.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2874192.jpg" alt="Schiffsbild 2874192.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2874192.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2843675.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" alt="Schiffsbild 2843675.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2843675.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-39">
+      <div class="meta"><a class="number" href="#paar-39">#39</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882347.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2882347.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882347.jpg" alt="Schiffsbild 2882347.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2882347.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849819.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" alt="Schiffsbild 2849819.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2849819.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-40">
+      <div class="meta"><a class="number" href="#paar-40">#40</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882347.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2882347.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2882347.jpg" alt="Schiffsbild 2882347.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2882347.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2906369.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2906369.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2906369.jpg" alt="Schiffsbild 2906369.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2906369.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-41">
+      <div class="meta"><a class="number" href="#paar-41">#41</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2884444.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2884444.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2884444.jpg" alt="Schiffsbild 2884444.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2884444.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904676.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2904676.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904676.jpg" alt="Schiffsbild 2904676.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2904676.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-42">
+      <div class="meta"><a class="number" href="#paar-42">#42</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886352.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2886352.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886352.jpg" alt="Schiffsbild 2886352.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2886352.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849819.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849819.jpg" alt="Schiffsbild 2849819.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2849819.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-43">
+      <div class="meta"><a class="number" href="#paar-43">#43</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2889348.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2889348.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2889348.jpg" alt="Schiffsbild 2889348.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2889348.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839694.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2839694.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839694.jpg" alt="Schiffsbild 2839694.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2839694.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-44">
+      <div class="meta"><a class="number" href="#paar-44">#44</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892453.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2892453.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892453.jpg" alt="Schiffsbild 2892453.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2892453.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782167.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2782167.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782167.jpg" alt="Schiffsbild 2782167.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2782167.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-45">
+      <div class="meta"><a class="number" href="#paar-45">#45</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892453.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2892453.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892453.jpg" alt="Schiffsbild 2892453.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2892453.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839102.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2839102.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839102.jpg" alt="Schiffsbild 2839102.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2839102.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-46">
+      <div class="meta"><a class="number" href="#paar-46">#46</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892467.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2892467.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892467.jpg" alt="Schiffsbild 2892467.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2892467.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794451.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2794451.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2794451.jpg" alt="Schiffsbild 2794451.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2794451.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-47">
+      <div class="meta"><a class="number" href="#paar-47">#47</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892467.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2892467.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892467.jpg" alt="Schiffsbild 2892467.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2892467.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2898537.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" alt="Schiffsbild 2898537.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2898537.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-48">
+      <div class="meta"><a class="number" href="#paar-48">#48</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2897576.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2897576.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2897576.jpg" alt="Schiffsbild 2897576.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2897576.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2843675.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" alt="Schiffsbild 2843675.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2843675.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-49">
+      <div class="meta"><a class="number" href="#paar-49">#49</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2901961.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2901961.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2901961.jpg" alt="Schiffsbild 2901961.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2901961.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880222.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2880222.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880222.jpg" alt="Schiffsbild 2880222.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2880222.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-50">
+      <div class="meta"><a class="number" href="#paar-50">#50</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902625.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2902625.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902625.jpg" alt="Schiffsbild 2902625.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2902625.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839102.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2839102.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839102.jpg" alt="Schiffsbild 2839102.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2839102.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-51">
+      <div class="meta"><a class="number" href="#paar-51">#51</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902625.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2902625.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902625.jpg" alt="Schiffsbild 2902625.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2902625.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2898537.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2898537.jpg" alt="Schiffsbild 2898537.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2898537.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-52">
+      <div class="meta"><a class="number" href="#paar-52">#52</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904211.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2904211.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904211.jpg" alt="Schiffsbild 2904211.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2904211.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2900406.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2900406.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2900406.jpg" alt="Schiffsbild 2900406.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2900406.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-53">
+      <div class="meta"><a class="number" href="#paar-53">#53</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2908292.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2908292.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2908292.jpg" alt="Schiffsbild 2908292.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2908292.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892447.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2892447.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2892447.jpg" alt="Schiffsbild 2892447.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2892447.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-54">
+      <div class="meta"><a class="number" href="#paar-54">#54</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2909480.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2909480.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2909480.jpg" alt="Schiffsbild 2909480.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2909480.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849132.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849132.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849132.jpg" alt="Schiffsbild 2849132.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2849132.jpg</code></figcaption>
+    </figure></div>
+    </article></div>
+    </section>
+<section id="val-test">
+      <h2>Validierung ↔ Test <span class="count">11</span></h2>
+      <div class="gallery"><article class="pair" id="paar-55">
+      <div class="meta"><a class="number" href="#paar-55">#55</a><strong>pHash-Distanz 4</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2901438.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2901438.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2901438.jpg" alt="Schiffsbild 2901438.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2901438.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849854.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849854.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849854.jpg" alt="Schiffsbild 2849854.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2849854.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-56">
+      <div class="meta"><a class="number" href="#paar-56">#56</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802586.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2802586.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802586.jpg" alt="Schiffsbild 2802586.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2802586.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2878235.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2878235.jpg" alt="Schiffsbild 2878235.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2878235.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-57">
+      <div class="meta"><a class="number" href="#paar-57">#57</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2818930.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2818930.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2818930.jpg" alt="Schiffsbild 2818930.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2818930.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904660.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2904660.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2904660.jpg" alt="Schiffsbild 2904660.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2904660.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-58">
+      <div class="meta"><a class="number" href="#paar-58">#58</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2831452.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2831452.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2831452.jpg" alt="Schiffsbild 2831452.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2831452.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2792291.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2792291.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2792291.jpg" alt="Schiffsbild 2792291.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2792291.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-59">
+      <div class="meta"><a class="number" href="#paar-59">#59</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837649.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2837649.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837649.jpg" alt="Schiffsbild 2837649.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2837649.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819006.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2819006.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819006.jpg" alt="Schiffsbild 2819006.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2819006.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-60">
+      <div class="meta"><a class="number" href="#paar-60">#60</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2845701.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2845701.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2845701.jpg" alt="Schiffsbild 2845701.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2845701.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2843675.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843675.jpg" alt="Schiffsbild 2843675.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2843675.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-61">
+      <div class="meta"><a class="number" href="#paar-61">#61</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2879194.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2879194.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2879194.jpg" alt="Schiffsbild 2879194.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2879194.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819083.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2819083.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2819083.jpg" alt="Schiffsbild 2819083.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2819083.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-62">
+      <div class="meta"><a class="number" href="#paar-62">#62</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2879194.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2879194.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2879194.jpg" alt="Schiffsbild 2879194.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2879194.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880222.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2880222.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2880222.jpg" alt="Schiffsbild 2880222.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2880222.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-63">
+      <div class="meta"><a class="number" href="#paar-63">#63</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2886400.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" alt="Schiffsbild 2886400.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2886400.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808755.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808755.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808755.jpg" alt="Schiffsbild 2808755.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>cargo</strong></span> <code>2808755.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-64">
+      <div class="meta"><a class="number" href="#paar-64">#64</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2886400.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" alt="Schiffsbild 2886400.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2886400.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2853901.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2853901.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2853901.jpg" alt="Schiffsbild 2853901.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>tanker</strong></span> <code>2853901.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-65">
+      <div class="meta"><a class="number" href="#paar-65">#65</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2907018.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2907018.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2907018.jpg" alt="Schiffsbild 2907018.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2907018.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2900406.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2900406.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2900406.jpg" alt="Schiffsbild 2900406.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Test · <strong>carrier</strong></span> <code>2900406.jpg</code></figcaption>
+    </figure></div>
+    </article></div>
+    </section>
+<section id="train-val">
+      <h2>Training ↔ Validierung <span class="count">32</span></h2>
+      <div class="gallery"><article class="pair" id="paar-66">
+      <div class="meta"><a class="number" href="#paar-66">#66</a><strong>pHash-Distanz 0</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2092561.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2092561.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2092561.jpg" alt="Schiffsbild 2092561.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2092561.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2666104.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2666104.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2666104.jpg" alt="Schiffsbild 2666104.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2666104.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-67">
+      <div class="meta"><a class="number" href="#paar-67">#67</a><strong>pHash-Distanz 2</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2259786.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2259786.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2259786.jpg" alt="Schiffsbild 2259786.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2259786.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2149588.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2149588.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2149588.jpg" alt="Schiffsbild 2149588.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2149588.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-68">
+      <div class="meta"><a class="number" href="#paar-68">#68</a><strong>pHash-Distanz 2</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782202.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2782202.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782202.jpg" alt="Schiffsbild 2782202.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2782202.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802586.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2802586.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802586.jpg" alt="Schiffsbild 2802586.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2802586.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-69">
+      <div class="meta"><a class="number" href="#paar-69">#69</a><strong>pHash-Distanz 2</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2838669.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2838669.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2838669.jpg" alt="Schiffsbild 2838669.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2838669.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2838610.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2838610.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2838610.jpg" alt="Schiffsbild 2838610.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2838610.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-70">
+      <div class="meta"><a class="number" href="#paar-70">#70</a><strong>pHash-Distanz 2</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2866015.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2866015.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2866015.jpg" alt="Schiffsbild 2866015.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2866015.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2855960.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2855960.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2855960.jpg" alt="Schiffsbild 2855960.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2855960.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-71">
+      <div class="meta"><a class="number" href="#paar-71">#71</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839565.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2839565.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2839565.jpg" alt="Schiffsbild 2839565.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2839565.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2562918.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2562918.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2562918.jpg" alt="Schiffsbild 2562918.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2562918.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-72">
+      <div class="meta"><a class="number" href="#paar-72">#72</a><strong>pHash-Distanz 4</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847713.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2847713.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847713.jpg" alt="Schiffsbild 2847713.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2847713.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2844698.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2844698.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2844698.jpg" alt="Schiffsbild 2844698.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2844698.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-73">
+      <div class="meta"><a class="number" href="#paar-73">#73</a><strong>pHash-Distanz 4</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864036.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2864036.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864036.jpg" alt="Schiffsbild 2864036.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2864036.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864037.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2864037.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864037.jpg" alt="Schiffsbild 2864037.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2864037.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-74">
+      <div class="meta"><a class="number" href="#paar-74">#74</a><strong>pHash-Distanz 4</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902691.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2902691.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2902691.jpg" alt="Schiffsbild 2902691.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2902691.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798524.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2798524.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798524.jpg" alt="Schiffsbild 2798524.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2798524.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-75">
+      <div class="meta"><a class="number" href="#paar-75">#75</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2612283.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2612283.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2612283.jpg" alt="Schiffsbild 2612283.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2612283.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2536249.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2536249.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2536249.jpg" alt="Schiffsbild 2536249.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2536249.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-76">
+      <div class="meta"><a class="number" href="#paar-76">#76</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2668081.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2668081.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2668081.jpg" alt="Schiffsbild 2668081.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2668081.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808049.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808049.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808049.jpg" alt="Schiffsbild 2808049.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2808049.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-77">
+      <div class="meta"><a class="number" href="#paar-77">#77</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2668082.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2668082.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2668082.jpg" alt="Schiffsbild 2668082.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>military</strong></span> <code>2668082.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808049.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2808049.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2808049.jpg" alt="Schiffsbild 2808049.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2808049.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-78">
+      <div class="meta"><a class="number" href="#paar-78">#78</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782210.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2782210.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2782210.jpg" alt="Schiffsbild 2782210.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2782210.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2886400.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" alt="Schiffsbild 2886400.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2886400.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-79">
+      <div class="meta"><a class="number" href="#paar-79">#79</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2788329.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2788329.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2788329.jpg" alt="Schiffsbild 2788329.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2788329.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2886400.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2886400.jpg" alt="Schiffsbild 2886400.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2886400.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-80">
+      <div class="meta"><a class="number" href="#paar-80">#80</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796388.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2796388.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796388.jpg" alt="Schiffsbild 2796388.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2796388.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796384.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2796384.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2796384.jpg" alt="Schiffsbild 2796384.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2796384.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-81">
+      <div class="meta"><a class="number" href="#paar-81">#81</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798418.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2798418.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2798418.jpg" alt="Schiffsbild 2798418.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2798418.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2890456.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2890456.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2890456.jpg" alt="Schiffsbild 2890456.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2890456.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-82">
+      <div class="meta"><a class="number" href="#paar-82">#82</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2800449.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2800449.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2800449.jpg" alt="Schiffsbild 2800449.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2800449.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868006.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868006.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868006.jpg" alt="Schiffsbild 2868006.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2868006.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-83">
+      <div class="meta"><a class="number" href="#paar-83">#83</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802512.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2802512.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2802512.jpg" alt="Schiffsbild 2802512.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2802512.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816969.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816969.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816969.jpg" alt="Schiffsbild 2816969.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2816969.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-84">
+      <div class="meta"><a class="number" href="#paar-84">#84</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2806702.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2806702.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2806702.jpg" alt="Schiffsbild 2806702.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2806702.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896516.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2896516.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896516.jpg" alt="Schiffsbild 2896516.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2896516.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-85">
+      <div class="meta"><a class="number" href="#paar-85">#85</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2812916.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2812916.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2812916.jpg" alt="Schiffsbild 2812916.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2812916.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2769577.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2769577.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2769577.jpg" alt="Schiffsbild 2769577.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2769577.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-86">
+      <div class="meta"><a class="number" href="#paar-86">#86</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816908.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2816908.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2816908.jpg" alt="Schiffsbild 2816908.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2816908.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864072.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2864072.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864072.jpg" alt="Schiffsbild 2864072.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2864072.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-87">
+      <div class="meta"><a class="number" href="#paar-87">#87</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2827305.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2827305.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2827305.jpg" alt="Schiffsbild 2827305.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2827305.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841564.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2841564.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2841564.jpg" alt="Schiffsbild 2841564.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2841564.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-88">
+      <div class="meta"><a class="number" href="#paar-88">#88</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837600.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2837600.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2837600.jpg" alt="Schiffsbild 2837600.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2837600.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847752.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2847752.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847752.jpg" alt="Schiffsbild 2847752.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2847752.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-89">
+      <div class="meta"><a class="number" href="#paar-89">#89</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843771.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2843771.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2843771.jpg" alt="Schiffsbild 2843771.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2843771.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2804745.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2804745.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2804745.jpg" alt="Schiffsbild 2804745.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2804745.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-90">
+      <div class="meta"><a class="number" href="#paar-90">#90</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847715.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2847715.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2847715.jpg" alt="Schiffsbild 2847715.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2847715.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868015.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868015.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868015.jpg" alt="Schiffsbild 2868015.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2868015.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-91">
+      <div class="meta"><a class="number" href="#paar-91">#91</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849645.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2849645.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2849645.jpg" alt="Schiffsbild 2849645.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2849645.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2696833.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2696833.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2696833.jpg" alt="Schiffsbild 2696833.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>military</strong></span> <code>2696833.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-92">
+      <div class="meta"><a class="number" href="#paar-92">#92</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2853982.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2853982.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2853982.jpg" alt="Schiffsbild 2853982.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2853982.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864072.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2864072.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864072.jpg" alt="Schiffsbild 2864072.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2864072.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-93">
+      <div class="meta"><a class="number" href="#paar-93">#93</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864150.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2864150.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2864150.jpg" alt="Schiffsbild 2864150.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2864150.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896507.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2896507.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896507.jpg" alt="Schiffsbild 2896507.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2896507.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-94">
+      <div class="meta"><a class="number" href="#paar-94">#94</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868024.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868024.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868024.jpg" alt="Schiffsbild 2868024.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2868024.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868015.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868015.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868015.jpg" alt="Schiffsbild 2868015.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2868015.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-95">
+      <div class="meta"><a class="number" href="#paar-95">#95</a><strong>pHash-Distanz 6</strong></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896508.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2896508.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896508.jpg" alt="Schiffsbild 2896508.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>cargo</strong></span> <code>2896508.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2812779.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2812779.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2812779.jpg" alt="Schiffsbild 2812779.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>cargo</strong></span> <code>2812779.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-96">
+      <div class="meta"><a class="number" href="#paar-96">#96</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896519.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2896519.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2896519.jpg" alt="Schiffsbild 2896519.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>tanker</strong></span> <code>2896519.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868488.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2868488.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2868488.jpg" alt="Schiffsbild 2868488.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>carrier</strong></span> <code>2868488.jpg</code></figcaption>
+    </figure></div>
+    </article>
+<article class="pair" id="paar-97">
+      <div class="meta"><a class="number" href="#paar-97">#97</a><strong>pHash-Distanz 6</strong><span class="tag different">Unterschiedliche Klassenlabels</span></div>
+      <div class="images"><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2909099.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2909099.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2909099.jpg" alt="Schiffsbild 2909099.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Training · <strong>carrier</strong></span> <code>2909099.jpg</code></figcaption>
+    </figure><figure>
+      <a class="photo" href="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862153.jpg" target="_blank" rel="noopener" aria-label="Originalbild 2862153.jpg öffnen">
+        <img src="../../../Ship_Classification_EfficientNet/data/raw/train/images/2862153.jpg" alt="Schiffsbild 2862153.jpg" loading="lazy" decoding="async">
+      </a>
+      <figcaption><span>Validierung · <strong>tanker</strong></span> <code>2862153.jpg</code></figcaption>
+    </figure></div>
+    </article></div>
+    </section>
+</main>
+<footer>Quellen: <a href="aehnliche_paare.csv">Paarliste als CSV</a> · <a href="zusammenfassung.json">Zusammenfassung</a></footer>
+</body>
+</html>

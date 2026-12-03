@@ -59,6 +59,28 @@ Sensitivitätsanalyse denselben Ordner verwenden.
 | [`duplikate/`](auswertung/duplikate/) | `aehnliche_paare.csv` mit splitübergreifenden Bildpaaren, `beispielpaare.jpg` und [`zusammenfassung.json`](auswertung/duplikate/zusammenfassung.json). |
 | `modellvergleich/` | Lokale Checkpoints, Metriken und `test_predictions.csv` je Variante (`original/`, `maskiert/`); gemeinsame `vergleich.csv`, `vergleich_pro_klasse.csv` und nach der Sensitivitätsanalyse `sensitivitaet_duplikate.csv`. |
 
+## Bereinigter Datensatz
+
+Nach manueller Sichtung wurden drei Trainingsbilder und ein Testbild
+ausgeschlossen. Die Entscheidungen stehen in
+[`ausschluesse.csv`](auswertung/bereinigt/ausschluesse.csv). Die Split-Zuordnung
+der übrigen Bilder bleibt gleich: **4.373 Training / 938 Validierung /
+937 Test**. Unter `../data/{train,val,test}/<klasse>/` liegen lokale
+Kopien der Originalbilder zur Durchsicht.
+
+Die [bereinigten Auswertungen](auswertung/bereinigt/) enthalten eigene
+[Split-CSV-Dateien](auswertung/bereinigt/splits/), Klassenverteilung,
+Maskenanalyse und Duplikatsuche. Bei gleicher pHash-Schwelle bleiben
+**93 visuelle Kandidatenpaare** und **kein datei- oder pixelidentisches
+Paar** über Splitgrenzen hinweg. Die Maskenanalyse verwendet die
+vorhandenen SAM-3-Masken und berücksichtigt weiterhin die 2.680
+Wettbewerbsbilder ohne Klassenlabel.
+
+Aus `datenanalyse/` erzeugt `uv run --locked python -m scripts.prepare_cleaned_data`
+Bildkopien und Auswertungen, wenn die Zielordner noch nicht existieren.
+Wenn die Auswertungen bereits vorliegen, lässt sich der lokale Bildordner
+allein mit `--images-only` erzeugen.
+
 ## Ergebnisse
 
 - **Klassenverteilung:** Cargo ist mit 2.120 Bildern (33,91 %) die größte

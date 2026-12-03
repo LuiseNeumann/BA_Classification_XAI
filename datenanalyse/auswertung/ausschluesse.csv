@@ -1,0 +1,5 @@
+paar,split,bild,klasse,grund
+01,test,data/raw/train/images/622583.jpg,military,Dateiidentisch mit 620078.jpg im Training
+66,train,data/raw/train/images/2092561.jpg,military,Visuell nahezu identisch mit 2666104.jpg in der Validierung
+67,train,data/raw/train/images/2259786.jpg,military,Visuell nahezu identisch mit 2149588.jpg in der Validierung
+69,train,data/raw/train/images/2838669.jpg,carrier,Visuell nahezu identisch mit 2838610.jpg in der Validierung
